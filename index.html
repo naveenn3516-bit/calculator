@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Calculator</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(135deg, black);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.calculator {
+  width: 350px;
+  background: #f1eeeeb5;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 0 20px rgba(1, 1, 1, 0.979);
+  box-sizing: content-box;
+}
+
+.display {
+  width: 100%;
+  height: 70px;
+  background: black;
+  color: rgb(228, 234, 228);
+  font-size: 28px;
+  text-align: right;
+  padding: 1px;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  height: 50px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #030202;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: rgb(237, 239, 239);
+  color: black;
+}
+
+.operator { background: rgb(91, 76, 49); }
+.equal { background: rgb(89, 146, 119); color: black; }
+.clear { background: rgb(91, 76, 49); }
+
+h1{
+    color: rgb(255, 254, 254);
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    align-items: center;
+    border-radius: 20px;
+    height: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <h1>🧮CALCULATOR🧮</h1>
+  <div class="display" id="display"></div>
+
+  <div class="buttons">
+    <!-- Scientific -->
+    <button onclick="add('Math.sin')">sin</button>
+    <button onclick="add('Math.cos')">cos</button>
+    <button onclick="add('Math.tan')">tan</button>
+    <button onclick="add('Math.sqrt')">√</button>
+    <button class="clear" onclick="clearDisplay()">AC</button>
+
+    <button onclick="add('Math.log10')">log</button>
+    <button onclick="add('Math.log')">ln</button>
+    <button onclick="add('Math.pow')">xʸ</button>
+    <button onclick="add('Math.PI')">π</button>
+    <button onclick="add('Math.E')">e</button>
+
+    <!-- Numbers -->
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="operator" onclick="add('/')">÷</button>
+    <button onclick="backspace()">⌫</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="operator" onclick="add('*')">×</button>
+    <button onclick="add('(')">(</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button class="operator" onclick="add('-')">−</button>
+    <button onclick="add(')')">)</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('.')">.</button>
+    <button onclick="square()">x²</button>
+    <button class="operator" onclick="add('+')">+</button>
+    <button class="equal" onclick="calculate()">=</button>
+  </div>
+
+  <div class="history" id="history"></div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let history = document.getElementById("history");
+
+function add(value) {
+  display.innerText += value;
+}
+
+function clearDisplay() {
+  display.innerText = "";
+}
+
+function backspace() {
+  display.innerText = display.innerText.slice(0, -1);
+}
+
+function square() {
+  display.innerText += "**2";
+}
+
+function calculate() {
+  try {
+    let expression = display.innerText;
+    let result = eval(expression);
+
+    history.innerHTML += expression + " = " + result + "<br>";
+    display.innerText = result;
+  } catch {
+    display.innerText = "Error";
+  }
+}
+
+/* KEYBOARD SUPPORT */
+document.addEventListener("keydown", e => {
+  if (!isNaN(e.key) || "+-*/().".includes(e.key)) {
+    add(e.key);
+  }
+  if (e.key === "Enter") calculate();
+  if (e.key === "Backspace") backspace();
+  if (e.key === "Escape") clearDisplay();
+});
+</script>
+
+</body>
+</html>
